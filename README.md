@@ -1,4 +1,4 @@
-# **Offical Code for GIM submitted to ICDE 25**
+# **Offical Code for GIM submitted to IJCAI 25**
 
 ## Description
 **GIM** is designed to automatically learn brain network structures according to 4 distinct research scales, namely sample-scale, subject-scale, group-scale and group-scale, respectively. The description and typical scenario of these four scales are as follow:
@@ -6,13 +6,6 @@
 - Subject-Scale aggregates samples from the same subject (individual/participand, etc.), preserving personal variability (e.g., brain fingerprinting).
 - Group-Scale identifies shared patterns between groups (categories/classes), capturing representative group-level patterns (e.g., gender, mental disease).
 - Project-Scale uncovers dataset-wide patterns, providing insights that cannot be derived from individual groups alone (e.g., brain atlas, human connectome project).
-![Research Scales](./scale.png)
-
-Multi-scale functional brain network structure learning can be described as follow:
-![Research Scales](./Scene.png)
-
-The framework of **GIM** is depicted as follow:
-![CFBNL](./Frame.png)
 
 
 ## Environment
@@ -37,4 +30,4 @@ The model can be trained and tested by the following command
 python main.py
 ```
 
-The hyper parameters are set in config.py
+The hyperparameters are set in config.py
