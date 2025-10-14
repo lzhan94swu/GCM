@@ -1,8 +1,8 @@
 # about dataset
-data_name = 'DynHCP'
+data_name = 'slim'
 sub_data_type = 'Gender'
-split_type = 'by_ind'
-net_type = 'group'
+split_type = 'across_ind'
+net_type = 'sample'
 
 # about model
 conv = 'sage'
@@ -17,6 +17,6 @@ cuda = 'cuda:0'
 
 # about training
 lr = 0.001
-epochs = 100
+epochs = 1000
 batch_size = 32
 patience_threashold = 50

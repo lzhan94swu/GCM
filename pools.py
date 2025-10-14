@@ -1,5 +1,8 @@
 import torch.nn as nn
 
+from pool_utils import *
+
+
 class SetTransformer(nn.Module):
     def __init__(self, dim_input, num_outputs, dim_output,
             num_inds=32, dim_hidden=128, num_heads=4, ln=False):
@@ -18,15 +21,12 @@ class SetTransformer(nn.Module):
 
 class GlobalMeanPool(nn.Module):
     def forward(self, x):
-        # x 的形状是 (batch, n, dim_feat)
         return torch.mean(x, dim=1)
 
 class GlobalMaxPool(nn.Module):
     def forward(self, x):
-        # x 的形状是 (batch, n, dim_feat)
         return torch.max(x, dim=1)[0]
 
 class GlobalAddPool(nn.Module):
     def forward(self, x):
-        # x 的形状是 (batch, n, dim_feat)
         return torch.sum(x, dim=1)
