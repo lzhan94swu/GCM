@@ -1,6 +1,6 @@
 # **Beyond Pairwise Connections: Extracting High-Order Functional Brain Network Structures under Global Constraints**
 
-## **Offical Code for GCM submitted to NeurIPS 25**
+## **Offical Code for GCM accepted by NeurIPS 25**
 
 ![Poster on NeurIPS](https://github.com/lzhan94swu/GCM/blob/240c6a915c1760a268d5bdc50757a98b9b5124ed/poster.png)
 
