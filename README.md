@@ -33,3 +33,15 @@ python main.py
 ```
 
 The hyperparameters are set in config.py
+
+
+If you find this work useful in your research, please consider citing:
+```bibtex
+@inproceedings{zhan2025beyond,
+title     = {Beyond Pairwise Connections: Extracting High-Order Functional Brain Network Structures under Global Constraints},
+author    = {Zhan, Ling and Huang, Junjie and Yu, Xiaoyao and Chen, Wenyu and Jia, Tao},
+booktitle = {The Thirty-ninth Annual Conference on Neural Information Processing Systems},
+year      = {2025},
+url       = {https://openreview.net/forum?id=ybH0avRV4n}
+}
+```
