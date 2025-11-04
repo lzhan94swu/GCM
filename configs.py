@@ -1,7 +1,7 @@
 # about dataset
 data_name = 'slim'
 sub_data_type = 'Gender'
-split_type = 'across_ind'
+split_type = 'across_sub'
 net_type = 'sample'
 
 # about model

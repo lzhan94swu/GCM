@@ -6,13 +6,13 @@ F.gumbel_softmax
 Tensor = torch.Tensor
 
 
-class CGSL(nn.Module):
-    def __init__(self, gnn, in_feats, out_feats, num_nodes, num_edges, num_inds=None, num_cls=None, num_samples=None, net_type='ind', use_init_struc=False, init_struc=None, structure_learning=False, batch_size=32):
-        super(CGSL, self).__init__()
+class GCM(nn.Module):
+    def __init__(self, gnn, in_feats, out_feats, num_nodes, num_edges, num_inds=None, num_cls=None, num_samples=None, net_type='subject', use_init_struc=False, init_struc=None, structure_learning=False, batch_size=32):
+        super(GCM, self).__init__()
         self.num_edges = int(num_edges / 100 * num_nodes * (num_nodes - 1) / 2)
         self.gnn = gnn
         self.net_type = net_type
-        net_type_dict = {'ind': num_inds, 'cls': num_cls, 'sample': num_samples, 'group': 1}
+        net_type_dict = {'subject': num_inds, 'group': num_cls, 'sample': num_samples, 'project': 1}
         self.num_nets = net_type_dict[self.net_type]
         self.use_init_struc = use_init_struc
         self.train_flag = structure_learning
@@ -26,7 +26,7 @@ class CGSL(nn.Module):
 
     def forward(self, data, net_index):
         x = data
-        if self.net_type == 'group':
+        if self.net_type == 'project':
             current_batch_size = x.shape[0]
             selected_nets = self.nets.repeat([current_batch_size, 1, 1])
         else:
@@ -34,7 +34,7 @@ class CGSL(nn.Module):
         if self.train_flag == False:
             adj_matrix = selected_nets
         else:
-            if self.net_type == 'group':
+            if self.net_type == 'project':
                 network_structure = selected_nets
             else:
                 network_structure = torch.squeeze(selected_nets)

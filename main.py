@@ -61,7 +61,7 @@ def main(args):
     in_feats = graph_feats[0].shape[1]
 
     # Split data into train, validation, and test sets
-    split_type_dict = {'by_ind': data_set_split_by_ind, 'across_ind': data_set_split_across_ind}
+    split_type_dict = {'by_sub': data_set_split_by_ind, 'across_sub': data_set_split_across_ind}
     [train_index, val_index, test_index,
     train_ind_labels, val_ind_labels, test_ind_labels,
     train_state_labels, val_state_labels, test_state_labels] = split_type_dict[split_type](all_nets_index, ind_labels, state_labels, rate=0.2, random_state=42)
@@ -74,7 +74,7 @@ def main(args):
     gnn = GNNModel(in_feats, hidden_feats, out_feats, num_nodes, conv, read_out_type).to(device)
 
     # Create your contrastive learning model
-    model = CGSL(gnn,
+    model = GCM(gnn,
                 in_feats,
                 out_feats,
                 num_nodes,
@@ -110,7 +110,7 @@ def main(args):
             # Unpack batch
             network_matrices, nets_index, ind_labels, state_labels = batch
 
-            net_ind_dict = {'ind': ind_labels, 'cls': state_labels, 'sample': nets_index, 'group': None}
+            net_ind_dict = {'subject': ind_labels, 'group': state_labels, 'sample': nets_index, 'project': None}
             net_index = net_ind_dict[net_type]
             # Forward pass
             logits, embeddings, A = model(network_matrices, net_index)
@@ -140,7 +140,7 @@ def main(args):
             batch = [item.to(device) for item in batch]
             # Unpack batch
             network_matrices, nets_index, ind_labels, state_labels = batch
-            net_ind_dict = {'ind': ind_labels, 'cls': state_labels, 'sample': nets_index, 'group': None}
+            net_ind_dict = {'subject': ind_labels, 'group': state_labels, 'sample': nets_index, 'project': None}
             net_index = net_ind_dict[net_type]
             # Forward pass
             logits, _, _ = model(network_matrices, net_index)
@@ -182,7 +182,7 @@ def main(args):
             batch = [item.to(device) for item in batch]
             # Unpack batch
             network_matrices, nets_index, ind_labels, state_labels = batch
-            net_ind_dict = {'ind': ind_labels, 'cls': state_labels, 'sample': nets_index, 'group': None}
+            net_ind_dict = {'subject': ind_labels, 'group': state_labels, 'sample': nets_index, 'project': None}
             net_index = net_ind_dict[net_type]
             # Forward pass
             logits, _, _ = model(network_matrices, net_index)
@@ -209,7 +209,7 @@ def main(args):
         batch = [item.to(device) for item in batch]
         # Unpack batch
         network_matrices, nets_index, ind_labels, state_labels = batch
-        net_ind_dict = {'ind': ind_labels, 'cls': state_labels, 'sample': nets_index, 'group': None}
+        net_ind_dict = {'subject': ind_labels, 'group': state_labels, 'sample': nets_index, 'project': None}
         net_index = net_ind_dict[net_type]
         # Forward pass
         logits, _, _ = model(network_matrices, net_index)
@@ -228,9 +228,9 @@ def main(args):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description='Hyper-Parameters')
     parser.add_argument('--data_name', type=str, default=configs.data_name, choices=['cog_state', 'slim', 'DynHCP'], help='The name of the selected dataset')
-    parser.add_argument('--sub_data_type', type=str, default=configs.sub_data_type, choices=['Age', 'Gender', 'Activity'], help='When choose bciv as the dataset, you can choose the sub dataset type')
-    parser.add_argument('--split_type', type=str, default=configs.split_type, choices=['by_ind', 'across_ind'], help='Choose the split type')
-    parser.add_argument('--net_type', type=str, default=configs.net_type, choices=['group', 'cls', 'ind', 'samples'], help='The expected type of the learned network')
+    parser.add_argument('--sub_data_type', type=str, default=configs.sub_data_type, choices=['Age', 'Gender', 'Activity'], help='When choose DynHCP as the dataset, you can choose the sub dataset type')
+    parser.add_argument('--split_type', type=str, default=configs.split_type, choices=['by_sub', 'across_sub'], help='Choose the split type')
+    parser.add_argument('--net_type', type=str, default=configs.net_type, choices=['project', 'group', 'subject', 'samples'], help='The expected type of the learned network')
 
     parser.add_argument('--conv', type=str, default=configs.conv, choices=['gcn', 'sage', 'gat', 'gin'], help='The type of the graph convolution layer')
     parser.add_argument('--read_out_type', type=str, default=configs.read_out_type, choices=['mean', 'max', 'add', 'dense', 'trans'], help='The type of the readout layer')
